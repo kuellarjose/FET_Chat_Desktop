@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "src/renderer",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

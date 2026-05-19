@@ -1,0 +1,18 @@
+{
+  "firebaseConfig": {
+    "apiKey": "REEMPLAZAR_CON_SU_API_KEY",
+    "authDomain": "SU-PROYECTO.firebaseapp.com",
+    "projectId": "SU-PROYECTO",
+    "storageBucket": "SU-PROYECTO.appspot.com",
+    "messagingSenderId": "000000000000",
+    "appId": "1:000000000000:web:xxxxxxxxxxxxxxxx"
+  },
+  "iceServers": [
+    {
+      "urls": "stun:stun.l.google.com:19302"
+    }
+  ],
+  "features": {
+    "enableGroupChat": false
+  }
+}

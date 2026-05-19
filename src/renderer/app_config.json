@@ -1,0 +1,48 @@
+{
+  "firebaseConfig": {
+    "apiKey": "AIzaSyAZTP0VoOma0c9I0Ht48MLPfyjjlWSuVmE",
+    "authDomain": "chat-telecom.firebaseapp.com",
+    "projectId": "chat-telecom",
+    "storageBucket": "chat-telecom.firebasestorage.app",
+    "messagingSenderId": "858979600193",
+    "appId": "1:858979600193:web:e1d1bcd0dd5408b0ed03c0"
+  },
+  "iceServers": [
+    { "urls": "stun:stun.l.google.com:19302" },
+    { "urls": "stun:stun1.l.google.com:19302" },
+    { "urls": "stun:stun2.l.google.com:19302" },
+    {
+      "urls": "turn:openrelay.metered.ca:80",
+      "username": "openrelayproject",
+      "credential": "openrelayproject"
+    },
+    {
+      "urls": "turn:openrelay.metered.ca:443",
+      "username": "openrelayproject",
+      "credential": "openrelayproject"
+    },
+    {
+      "urls": "turns:openrelay.metered.ca:443",
+      "username": "openrelayproject",
+      "credential": "openrelayproject"
+    },
+    {
+      "urls": "turn:openrelay.metered.ca:443?transport=tcp",
+      "username": "openrelayproject",
+      "credential": "openrelayproject"
+    },
+    {
+      "urls": "turn:relay.metered.ca:80",
+      "username": "openrelayproject",
+      "credential": "openrelayproject"
+    },
+    {
+      "urls": "turn:relay.metered.ca:443",
+      "username": "openrelayproject",
+      "credential": "openrelayproject"
+    }
+  ],
+  "features": {
+    "enableGroupChat": false
+  }
+}

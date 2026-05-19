@@ -1,0 +1,59 @@
+{
+  "name": "fet-chat-desktop",
+  "version": "1.0.0",
+  "description": "ChatFet - Chat 1:1 con videollamada y cifrado de extremo a extremo para texto, integrado con Firebase.",
+  "author": "Fundación Escuela Tecnológica de Neiva - ChatFet",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron-forge start --inspect-electron",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "lint": "echo \"No lint\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "electron-squirrel-startup": "^1.0.1",
+    "electron-store": "^8.1.0",
+    "libsodium-wrappers": "^0.7.13"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^6.4.2",
+    "@electron-forge/maker-deb": "^6.4.2",
+    "@electron-forge/maker-rpm": "^6.4.2",
+    "@electron-forge/maker-squirrel": "^6.4.2",
+    "@electron-forge/maker-zip": "^6.4.2",
+    "electron": "^31.2.0"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "asar": true
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "fet_chat_desktop",
+            "authors": "Fundación Escuela Tecnológica de Neiva - ChatFet",
+            "description": "Cliente de escritorio de ChatFet",
+            "setupExe": "ChatFet-Setup.exe"
+          }
+        },
+        {
+          "name": "@electron-forge/maker-zip",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "name": "@electron-forge/maker-deb",
+          "config": {}
+        },
+        {
+          "name": "@electron-forge/maker-rpm",
+          "config": {}
+        }
+      ]
+    }
+  }
+}

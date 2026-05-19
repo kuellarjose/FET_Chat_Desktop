@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatFet - FET Neiva</title>
+  <link rel="stylesheet" href="./styles.css"/>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 img-src 'self' data: blob:;
+                 media-src 'self' blob:;
+                 style-src 'self' 'unsafe-inline';
+                 connect-src 'self' https://firestore.googleapis.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;
+                 script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net;
+                 object-src 'none'">
+</head>
+<body>
+
+  <!-- SPLASH SCREEN FET -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-card">
+      <div class="splash-logo-circle">
+        <span class="splash-logo-text">FET</span>
+      </div>
+      <h2 class="splash-title">ChatFet</h2>
+      <p class="splash-subtitle">Fundación Escuela Tecnológica de Neiva</p>
+      <div class="splash-loader">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="splash-hint">Cargando tu espacio seguro de chat...</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-left">
+      <img src="./assets/fet-logo.jpg" alt="FET Logo" class="logo" onerror="this.style.display='none'">
+      <div class="header-text">
+        <h1>ChatFet</h1>
+        <p class="header-subtitle">Fundación Escuela Tecnológica de Neiva</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="auth-status"></div>
+      <button id="themeToggle" class="theme-toggle-btn" title="Cambiar tema">🌙</button>
+      <button id="logoutBtn" class="secondary" style="display: none;">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════
+         SECCIÓN 1 — LOGIN
+         ══════════════════════════ -->
+    <section id="auth-section" class="card auth-card">
+      <div class="auth-content">
+        <div class="auth-left">
+          <div class="logo-container">
+            <img src="./assets/fet-logo.jpg" alt="FET Logo" class="auth-logo" onerror="this.style.display='none'">
+          </div>
+          <h2>Iniciar Sesión</h2>
+          <p class="auth-description">Estudiantes y personal de la FET</p>
+        </div>
+        <div class="auth-right">
+          <div class="input-group">
+            <label for="email">Correo institucional</label>
+            <input id="email" type="email" placeholder="correo@fet.edu.co" autocomplete="email"/>
+          </div>
+          <div class="input-group">
+            <label for="password">Contraseña</label>
+            <input id="password" type="password" placeholder="••••••••" autocomplete="current-password"/>
+          </div>
+          <div class="button-group">
+            <button id="loginBtn" class="primary">Entrar</button>
+          </div>
+          <p class="register-link-text">
+            ¿No tienes cuenta?
+            <button id="goToRegisterBtn" class="link-btn">Crear cuenta nueva →</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         SECCIÓN 2 — REGISTRO
+         Usa auth-content (mismo grid 2 col que el login).
+         Col izq: logo pequeño + título.
+         Col der: TODOS los campos + botones.
+         Así la col der es la más alta y nada se corta.
+         ════════════════════════════════════════════════════════ -->
+        <section id="register-section" class="card auth-card hidden" style="overflow-y: auto;">
+        <div class="auth-content">
+
+        <!-- Columna izquierda: solo logo + título (liviana) -->
+        <div class="auth-left">
+          <div class="logo-container">
+            <img src="./assets/fet-logo.jpg" alt="FET Logo" class="auth-logo" onerror="this.style.display='none'">
+          </div>
+          <h2>Crear Cuenta</h2>
+          <p class="auth-description">Completa el formulario para registrarte en ChatFet.</p>
+          <p class="auth-description" style="margin-top:10px;">
+            Solo correos <strong style="color:var(--primary);">@fet.edu.co</strong>
+          </p>
+        </div>
+
+        <!-- Columna derecha: TODOS los campos y botones -->
+        <div class="auth-right">
+
+          <div class="input-group">
+            <label for="regName">Nombre completo</label>
+            <input id="regName" type="text" placeholder="Ej: Juan Pérez" autocomplete="name"/>
+            <small class="help-text">Así te verán los demás usuarios</small>
+          </div>
+
+          <div class="input-group">
+            <label for="regEmail">Correo institucional</label>
+            <input id="regEmail" type="email" placeholder="correo@fet.edu.co" autocomplete="email"/>
+          </div>
+
+          <div class="input-group">
+            <label for="regPassword">Contraseña</label>
+            <input id="regPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"/>
+          </div>
+
+          <div class="input-group">
+            <label for="regPassword2">Confirmar contraseña</label>
+            <input id="regPassword2" type="password" placeholder="Repite la contraseña" autocomplete="new-password"/>
+          </div>
+
+          <!-- Error inline — oculto por defecto -->
+          <p id="register-error" class="register-error-text hidden"></p>
+
+          <div class="button-group">
+            <button id="registerBtn" class="primary">✅ Crear cuenta</button>
+            <button id="goToLoginBtn" class="secondary">← Volver</button>
+          </div>
+
+          <p style="font-size:11px; color:var(--text-muted); margin-top:4px; line-height:1.5;">
+            Al registrarte aceptas usar esta plataforma solo para fines académicos dentro de la FET.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSPHRASE (mantenida, no se usa activamente) -->
+    <section id="passphrase-section" class="card hidden">
+      <div class="passphrase-content">
+        <h2>🔒 Configuración de Seguridad</h2>
+        <p class="info-text">Configure su frase de seguridad para proteger sus conversaciones.</p>
+        <div class="input-group">
+          <label for="passphrase">Frase de seguridad</label>
+          <input id="passphrase" type="password" placeholder="Mínimo 8 caracteres"/>
+          <small class="help-text">No la comparta con nadie.</small>
+        </div>
+        <button id="setPassBtn" class="primary">Guardar y Continuar</button>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="app-section" class="card hidden">
+      <div class="layout">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+          <div class="sidebar-header">
+            <h3>Contactos & Grupos</h3>
+            <button id="createGroupBtn" class="icon-btn" title="Crear grupo">
+              <span>➕</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+  <input type="text" id="searchInput" placeholder="🔍 Filtrar mis contactos...">
+</div>
+
+          <!-- Buscador por correo para encontrar nuevos contactos -->
+          <div class="email-search-box">
+            <div class="email-search-input-row">
+              <input type="email" id="emailSearchInput"
+                    placeholder="Nuevo: buscar por @fet.edu.co"
+                    autocomplete="off"/>
+              <button id="emailSearchBtn" class="email-search-btn" title="Buscar">🔎</button>
+            </div>
+            <div id="emailSearchResult" class="email-search-result hidden"></div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="contacts">Contactos</button>
+            <button class="tab" data-tab="groups">Grupos</button>
+          </div>
+
+          <div id="contacts-tab" class="tab-content active">
+            <ul id="users" class="contacts-list"></ul>
+          </div>
+
+          <div id="groups-tab" class="tab-content hidden">
+            <ul id="groups" class="groups-list"></ul>
+          </div>
+        </div>
+
+        <!-- CHAT -->
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-info">
+              <h3 id="chat-with">Selecciona un contacto</h3>
+              <span id="chat-status" class="status-text"></span>
+            </div>
+            <div class="chat-actions">
+              <button id="callBtn" disabled class="action-btn">
+                <span>📞</span> Llamar
+              </button>
+              <button id="clearChatBtn" disabled class="action-btn secondary" title="Vaciar chat">
+                <span>🗑️</span> Vaciar
+              </button>
+            </div>
+          </div>
+
+          <div id="messages" class="messages">
+            <div class="empty-state">
+              <span class="empty-icon">💬</span>
+              <p>Selecciona un contacto para comenzar a chatear</p>
+            </div>
+          </div>
+
+          <div class="input-area">
+            <label for="fileInput" id="fileLabel" class="file-btn" title="Adjuntar archivo">
+              <span class="file-icon">📎</span>
+              <input id="fileInput" type="file" accept="image/*,.pdf,.doc,.docx,.txt" style="display:none" disabled/>
+            </label>
+            <input id="messageInput" type="text" placeholder="Escribe un mensaje..." disabled/>
+            <button id="sendBtn" disabled class="send-btn">
+              <span>📤</span> Enviar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL GRUPO -->
+      <div id="createGroupModal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>Crear Grupo</h3>
+            <button class="close-modal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="input-group">
+              <label for="groupName">Nombre del grupo</label>
+              <input id="groupName" type="text" placeholder="Ej: Proyecto Redes A"/>
+            </div>
+            <div id="membersList" class="members-list"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="cancelGroupBtn" class="secondary">Cancelar</button>
+            <button id="saveGroupBtn" class="primary">Crear Grupo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VIDEOLLAMADA -->
+  <div id="call-area" class="hidden">
+    <div class="call-drag-handle" id="callDragHandle">
+      <h4>📞 Videollamada</h4>
+      <div class="call-window-controls">
+        <button id="minimizeCallBtn" title="Minimizar">−</button>
+        <button id="closeCallBtn" title="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="call-content">
+      <div class="call-header">
+        <div class="call-header-info">
+          <span id="call-duration">00:00</span>
+        </div>
+      </div>
+      <div class="videos">
+        <div class="video-wrapper">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <span class="video-label">Tú</span>
+        </div>
+        <div class="video-wrapper">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <span class="video-label">Contacto</span>
+        </div>
+      </div>
+      <div class="call-controls">
+        <button id="hangupBtn" class="danger"><span>📵</span> Colgar</button>
+        <button id="acceptBtn" class="success hidden"><span>📞</span> Aceptar</button>
+        <button id="rejectBtn" class="secondary hidden"><span>❌</span> Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://www.fet.edu.co" target="_blank" rel="noopener">🌐 Sitio Web FET</a>
+        <a href="https://site2.q10.com/login?ReturnUrl=%2FResultadosEstudiante" target="_blank" rel="noopener">📚 Q10 - Notas y Cursos</a>
+      </div>
+      <p class="footer-text">© 2025 ChatFet - Fundación Escuela Tecnológica de Neiva</p>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tweetnacl-util@0.15.1/nacl-util.min.js"></script>
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
